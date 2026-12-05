@@ -4,13 +4,15 @@
 
 ## 基础预览
 
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0;">
-  <XButton>默认按钮</XButton>
-  <XButton type="primary">主要按钮</XButton>
-  <XButton type="success">成功按钮</XButton>
-  <XIconButton name="ep:plus" type="primary" />
-  <XTextButton href="#基础用法">查看用法</XTextButton>
-</div>
+<ClientOnly>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0;">
+    <XButton>默认按钮</XButton>
+    <XButton type="primary">主要按钮</XButton>
+    <XButton type="success">成功按钮</XButton>
+    <XIconButton name="ep:plus" type="primary" />
+    <XTextButton href="#基础用法">查看用法</XTextButton>
+  </div>
+</ClientOnly>
 
 XIconButton 用 name 指定图标，size 为像素数值或字符串（默认 18），点击回调不传递事件参数。XTextButton 是链接包装，需提供 href 或 click 回调；其类型和行为不能与 XButton 混用。
 

@@ -5,6 +5,7 @@
 - 将共同规范引用迁移到根仓库 `docs/`；本子项目作为 `cccjt/ycwl-core` 的一部分维护，不再描述为独立 Git 工作树。
 - npm 包保留 `@ycwlsoft/admin-core`，配置 GitHub Packages registry 和仓库元数据；Release tag 与包版本校验后发布。
 - CI 在 PR、main 更新和手动触发时测试、构建，并上传 npm tarball 与文档站 artifact；发布凭据仅从 Actions Secret 读取。
+- 将 XButton 文档演示放入 VitePress `ClientOnly`，避免 GitHub Linux runner 的 SSR 栈溢出，同时保留客户端交互预览。
 
 ## 2026-12-05 10:57:49 | chore | 移除 CODING 发布配置，改用 GitHub 制品流程
 
