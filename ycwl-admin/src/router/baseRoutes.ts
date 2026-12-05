@@ -1,6 +1,7 @@
 import type { AdminLayoutMenuItem } from '@ycwlsoft/admin-core/layout'
 import { Page404 } from '@ycwlsoft/admin-core/layout'
 import { systemRoutes } from './modules/system.routes'
+import { exampleRoutes } from './modules/example.routes'
 
 /** 布局路由组件：所有需要登录的页面都挂在 AdminLayout 下 */
 const LayoutComponent = () => import('./layout.vue')
@@ -56,4 +57,4 @@ export const baseRoutes: AdminLayoutMenuItem[] = [
  * 动态路由：登录后按 meta.auth / meta.role 过滤，再注册到 router。
  * 新增业务模块时，在 modules 下建立独立 *.routes.ts 并追加到此数组。
  */
-export const dynamicRoutes: AdminLayoutMenuItem[] = systemRoutes
+export const dynamicRoutes: AdminLayoutMenuItem[] = [...systemRoutes, ...exampleRoutes]

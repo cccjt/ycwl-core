@@ -19,6 +19,9 @@ export default defineConfig({
     }),
   ],
   transformers: [transformerDirectives(), transformerVariantGroup()],
+  // 组件库以 link: 方式接入，其产物中的工具类不会被 UnoCSS 扫描；
+  // 这里为库内部使用的关键布局类补充 safelist（如 XEditor 的 flex-1）
+  safelist: ['flex', 'flex-col', 'flex-1', 'h-full', 'w-full', 'overflow-hidden', 'bg-gray-500'],
   shortcuts: {
     'flex-center': ['flex', 'justify-center', 'items-center'],
     border: ['border', 'border-1px', 'border-solid', 'border-gray-300'],

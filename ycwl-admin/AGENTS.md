@@ -34,6 +34,13 @@
 - 按钮用 `v-auth="'权限点'"`，角色用 `v-role="['role-key']"`；前端隐藏不等于授权，后端必须校验。
 - 路由名与页面 `defineOptions({ name })` 保持一致，keep-alive 依赖该名称。
 
+
+## 组件与样式注意
+
+- 富文本组件在组件库中的导出名是 `Editor`，需从包根显式导入；不要写 `<XEditor>`，resolver 会指向不存在的导出导致构建失败。
+- 组件库通过 `link:` 接入，UnoCSS 不扫描其产物中的工具类；`uno.config.ts` 的 `safelist` 已补充 `flex-1`、`h-full`、`w-full` 等 XEditor 依赖的类，库内新增布局类时同步补充。
+- 示例页面路由在 `src/router/modules/example.routes.ts`，不绑定权限点，供登录后直接体验；业务页面不要挂在这个分组下。
+
 ## 验证
 
 修改后至少执行：

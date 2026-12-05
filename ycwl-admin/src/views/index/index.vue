@@ -124,6 +124,10 @@ const metrics: WorkbenchMetric[] = [
 ]
 
 const quickEntries: QuickEntry[] = [
+  { name: 'ExampleChart', label: '图表页', description: '折线、柱状与环形图接入示例', icon: 'ep:trend-charts' },
+  { name: 'ExampleTable', label: '表格示例', description: '多选、排序与批量删除', icon: 'ep:grid' },
+  { name: 'ExampleEdit', label: '编辑示例', description: '表单校验与富文本编辑器', icon: 'ep:edit-pen' },
+  { name: 'ExampleAiChat', label: 'AI 对话', description: '对话气泡、Markdown 与打字状态', icon: 'ep:chat-dot-round' },
   { name: 'SystemUserList', label: '用户管理', description: '表格、分页、弹窗与权限按钮示例', icon: 'ep:user', auth: '/admin/user/page' },
   { name: 'SystemRoleList', label: '角色管理', description: '角色维护与菜单可见性示例', icon: 'ep:key', auth: '/admin/role/page' },
 ]
