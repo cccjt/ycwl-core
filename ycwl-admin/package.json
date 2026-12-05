@@ -1,21 +1,26 @@
 {
-  "name": "ycwl-admin-example",
+  "name": "ycwl-admin",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.5.1+sha512.93f7b57422ea7068257235b4c16eb60762eb68e1dc23723199cc739043ea9be2c4143274a399d8c6defa2b1176226d9ca1c4b63482d6200c1a8fbaa78c1d1485",
+  "description": "YCWL 后台管理空白示意项目，基于 Vue 3 + Vite + @ycwlsoft/admin-core",
+  "packageManager": "pnpm@11.5.1",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
+    "dev": "vite --mode dev",
     "build:core": "pnpm --dir ../vue-admin-core/packages/admin-core run build",
-    "dev": "pnpm run build:core && vite --host 127.0.0.1",
+    "build:prod": "vite build --mode prod",
+    "build:dev": "vite build --mode dev",
+    "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
-    "build": "pnpm run build:core && pnpm run typecheck && vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.vue --max-warnings=9999",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.vue --fix --max-warnings=9999",
+    "format": "prettier --write --log-level warn \"src/**/*.{js,ts,json,tsx,css,less,scss,vue,html,md}\""
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^2.3.1",
+    "@iconify/json": "^2.2.417",
     "@iconify/vue": "^5.0.0",
     "@vxe-ui/plugin-render-element": "4.3.1",
     "@vueuse/core": "^14.1.0",
@@ -42,12 +47,28 @@
     "xe-utils": "^3.8.2"
   },
   "devDependencies": {
-    "@iconify/json": "^2.2.417",
-    "@types/crypto-js": "^4.2.2",
+    "@iconify/utils": "^3.1.0",
     "@types/node": "^25.0.3",
+    "@types/nprogress": "^0.2.3",
+    "@typescript-eslint/eslint-plugin": "8.52.0",
+    "@typescript-eslint/parser": "8.52.0",
+    "@unocss/eslint-config": "^66.5.12",
+    "@unocss/preset-rem-to-px": "^66.5.12",
     "@vitejs/plugin-vue": "^6.0.3",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-vue": "^10.6.2",
+    "prettier": "^3.7.4",
+    "sass": "1.97.2",
     "typescript": "~5.9.3",
+    "unocss": "^66.5.12",
+    "unplugin-auto-import": "^20.3.0",
+    "unplugin-vue-components": "^30.0.0",
     "vite": "7.3.1",
+    "vite-plugin-html": "^3.2.2",
     "vue-tsc": "^3.2.2"
   }
 }

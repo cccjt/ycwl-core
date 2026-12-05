@@ -1,8 +1,18 @@
-# YCWL Admin 示例后台变更记录
+# YCWL Admin 空白示意后台变更记录
+
+## 2026-12-05 12:56:58 | refactor | 以 divona 骨架重建为空白示意项目
+
+- 需求：先照搬 `divona_admin_v1`，精简业务代码，再优化成空白示意项目。
+- 重建工程骨架：`main.ts`、`App.vue`、Vite/UnoCSS/TS/ESLint/Prettier 配置、环境变量、HTML 模板；保留登录守卫、动态菜单、主题、请求层与布局。
+- 新增 `admin-core` 3.0.1 接入：`setupVxeTable`、`installDirective`、`generateMenus`、`createAdminHttp`；Element Plus 改为按需组件 + 全量样式，修复重复注册警告。
+- 页面：登录页（两个演示账号）、工作台（指标/快捷入口/接入指引/权限点）、用户管理、角色管理；均带同名 `.d.ts`、中文注释与响应式样式。
+- 数据：新增 `src/mocks/**` 本地内存数据；接口层按真实 Controller 结构编写并保留切换真实后端的注释与文档。
+- 权限演示：`meta.auth`/`meta.role` 过滤菜单与路由，`v-auth` 控制按钮；operator 账号不可见角色菜单与新增/删除按钮。
+- 删除上一版示例的 overview/users 页面、mock 与样式，避免与新结构并存。
+- 验证：`pnpm typecheck`、`pnpm build:prod` 通过；浏览器实测登录、菜单、表格、搜索、新增、移动端布局，控制台无 Vue 警告。
 
 ## 2026-12-05 12:11:42 | feat | 新增 admin-core 示例后台
 
 - 新增独立 Vue 3 + TypeScript + Vite 管理后台，使用本地链接的 `@ycwlsoft/admin-core` 3.0.1 源码。
-- 新增运营工作台与成员管理页面，演示 AdminLayout、XContainer、XTable、XModal、路由、主题及分页组件的用法。
-- 成员列表、查询和编辑均为本地 mock 行为；未添加真实业务接口、认证凭据或权限假设。
-- 参考 `divona_admin_v1` 的消费项目结构，但未复制其旧版依赖与业务代码。
+- 提供工作台和成员管理示例，展示 AdminLayout、XContainer、XTable、XModal 及主题/路由接入；成员数据仅为本地 mock，不新增虚构后端接口。
+- 该版本仅两个页面、无登录与权限链路，已被上一条记录的重建版本取代。

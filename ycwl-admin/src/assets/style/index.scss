@@ -1,0 +1,92 @@
+/* 应用基础样式：只放全局重置、滚动条、Element Plus / vxe 的必要微调 */
+:root {
+  /* 登录页在布局外使用，先给出默认品牌色；进入布局后由 AdminLayout 接管 */
+  --el-color-primary: #247565;
+  --el-color-primary-light-3: #5c9a8f;
+  --el-color-primary-light-5: #92b7ae;
+  --el-color-primary-light-7: #c2d6d1;
+  --el-color-primary-light-8: #dbe7e4;
+  --el-color-primary-light-9: #edf3f1;
+  --el-color-primary-dark-2: #1d5e50;
+
+  /* 布局尺寸 */
+  --app-layout-header-height: 60px;
+  --app-container-default-padding: 16px;
+
+  /* vxe 主题桥接 */
+  --vxe-primary-color: var(--el-color-primary);
+  --vxe-primary-lighten-color: var(--el-color-primary-light-3);
+  --vxe-button-height-default: 32px;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI', sans-serif;
+  color: #303133;
+  background: #f4f7f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 全局细滚动条 */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background-color: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-color: rgba(203, 213, 205, 0.9);
+  background-clip: content-box;
+}
+
+/* nprogress 跟随主题色 */
+#nprogress .bar {
+  background: var(--el-color-primary) !important;
+}
+
+.color-desc {
+  color: #86909c !important;
+}
+
+.text-link {
+  color: var(--el-color-primary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--el-color-primary-hover, var(--el-color-primary-light-3));
+  }
+}
+
+.el-form--inline .el-form-item {
+  margin-bottom: 10px;
+}
+
+.el-select,
+.el-date-editor .el-input__wrapper,
+.vxe-input {
+  width: 100%;
+}
+
+.el-image__preview {
+  cursor: zoom-in !important;
+}
+
+/* 表格表头与 vxe 主题保持一致 */
+.el-table .el-table__header-wrapper .el-table__header .cell {
+  color: var(--vxe-table-header-font-color);
+  font-weight: 600;
+}

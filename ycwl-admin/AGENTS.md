@@ -1,19 +1,46 @@
-# YCWL Admin 示例后台
+# YCWL Admin 空白示意后台 — AI 指引
 
-这是位于统一仓库根目录的 Vue 3 + TypeScript + Vite 示例消费应用，演示如何使用 `@ycwlsoft/admin-core` 3.0.1。
+> 本目录是统一仓库 `core/` 下的**空白示意后台**，用于新后台项目的起点，不是业务项目。
+> 修改前先读 [../AGENTS.md](../AGENTS.md)、[../docs/frontend.md](../docs/frontend.md) 与本目录 [README.md](./README.md)。
+> 完成任务后在本目录 [CHANGELOG.md](./CHANGELOG.md) 顶部追加摘要（`YYYY-MM-DD HH:MM:SS`，Asia/Shanghai）。
 
-## 共同规范
+## 定位与边界
 
-- 页面、路由、类型和请求约定以仓库根目录 [../AGENTS.md](../AGENTS.md) 与 [../docs/frontend.md](../docs/frontend.md) 为准。
-- 使用库公开导出与实际类型；组件 props、事件和方法以 `vue-admin-core/packages/admin-core` 的实现及声明为准。
-- `vue-admin-core` 目前作为源码项目维护，`ycwl-admin` 通过本地 `link:` 依赖引用；不能假定 GitHub Packages 已发布该版本。
-- 当前示例只使用本地 mock 数据，不连接业务后端，也不代表生产认证或权限配置。
-- 不复制 `divona_admin_v1` 的旧版依赖、业务接口或项目配置；只参考其后台应用组织方式。
+- 保留：AdminLayout 布局、登录守卫、动态菜单与 `v-auth`、唯一请求实例、主题、用户/角色示例页、本地 mock。
+- 不保留：任何业务模块、业务接口、业务资源、第三方业务依赖。不要把 `divona_admin_v1` 的页面或 api 再复制进来。
+- 示例页只演示「怎么做」：表格 + 筛选 + 弹窗 + 删除确认 + 按钮权限；新增业务页面按同样结构另开目录。
 
-## 开发
+## 工程约定
 
-在仓库根目录执行：
+- 技术栈：Vue 3 + TS + Vite 7 + Element Plus + vxe-table + Pinia + UnoCSS；组件库为本地 `link:` 的 `@ycwlsoft/admin-core` 3.0.1。
+- 组件与组合式 API 由 `unplugin-vue-components` / `unplugin-auto-import` 自动导入；`src/api` 不参与自动导入，接口保持显式 import。
+- 组件库通过 `link:` 位于工作区，Vite 的 AutoImport 已把 `vue-admin-core/` 排除；不要把该排除项去掉，否则会向库产物注入导入导致构建失败。
+- 页面 `index.vue` 必须配同名 `index.d.ts`；页面私有类型只放 UI 状态、表单模型，不复制接口 DTO。
+- API 与类型分离：`xxx.api.ts` + `xxx.types.d.ts`；接口函数显式参数与返回类型。
+- 所有新增/修改的方法、关键逻辑、复杂模板块必须有简洁中文注释。
 
-1. 先安装 `vue-admin-core` 工作区依赖并构建 `@ycwlsoft/admin-core`，命令见本目录 [README.md](./README.md)。
-2. 在本目录执行 `pnpm install`、`pnpm dev`。
-3. 提交前执行 `pnpm build`，并在 [CHANGELOG.md](./CHANGELOG.md) 记录项目变更。
+## 数据与请求
+
+- 唯一入口：页面 → `src/api/**` →（当前）`src/mocks/**`；接入后端时改为 `src/utils/http.ts` 的 `createAdminHttp` 实例。
+- 协议固定：`code / msg / data`，成功码 0；分页请求 `page / size`，响应 `list / total / page / pageSize`，用 `assertPageResult` 校验。
+- 不做全局字段大小写转换、不自动重试有副作用的请求、不在 API 层做路由跳转或弹窗。
+- 认证头在 `src/utils/http.ts::getHeaders` 统一维护；切换后端鉴权方案只改这一处。
+
+## 路由、菜单与权限
+
+- `src/router/index.ts` 是唯一 router 实例；基础路由与动态路由都在 `baseRoutes.ts` 装配。
+- 业务路由放 `src/router/modules/<module>.routes.ts`，导出 `<module>Routes` 并加入 `dynamicRoutes`。
+- `meta.auth` 为权限点，`meta.role` 为角色标识；admin-core `generateMenus` 采用「任一满足」，子菜单会一并过滤。
+- 按钮用 `v-auth="'权限点'"`，角色用 `v-role="['role-key']"`；前端隐藏不等于授权，后端必须校验。
+- 路由名与页面 `defineOptions({ name })` 保持一致，keep-alive 依赖该名称。
+
+## 验证
+
+修改后至少执行：
+
+```sh
+pnpm typecheck
+pnpm build:prod
+```
+
+并手动核对：登录 → 菜单过滤（admin / operator）→ 示例页查询、分页、新增、编辑、删除 → 401 时回到登录页。

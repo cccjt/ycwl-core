@@ -2,13 +2,50 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#183c37" />
-    <meta name="description" content="YCWL Admin 基于 @ycwlsoft/admin-core 的后台示例项目" />
-    <title>YCWL Admin</title>
+    <meta name="renderer" content="webkit" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+    <meta name="referrer" content="origin" />
+    <title><%= title %></title>
+    <meta name="keywords" content="<%= keywords %>" />
+    <meta name="description" content="<%= description %>" />
+    <style>
+      /* 应用挂载前的首屏骨架，避免脚本加载期间出现白屏 */
+      html,
+      body,
+      #app {
+        height: 100%;
+        margin: 0;
+      }
+      .app-loading {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        background: #f4f7f5;
+      }
+      .app-loading__ring {
+        width: 42px;
+        height: 42px;
+        border: 3px solid #d8e4dd;
+        border-top-color: #247565;
+        border-radius: 50%;
+        animation: app-loading-spin 0.9s linear infinite;
+      }
+      @keyframes app-loading-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="app-loading">
+        <div class="app-loading__ring"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

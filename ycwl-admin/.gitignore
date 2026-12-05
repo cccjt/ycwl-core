@@ -1,6 +1,11 @@
 node_modules/
 dist/
+dist-ssr/
 *.local
-.env
-.env.*
-!.env.example
+.env.local
+.env.*.local
+/.idea
+/.vscode
+/types/auto-components.d.ts
+/types/auto-imports.d.ts
+/.eslintcache

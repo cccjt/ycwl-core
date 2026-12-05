@@ -1,5 +1,12 @@
 # 共同规范变更记录
 
+## 2026-12-05 12:56:58 | refactor | ycwl-admin 重建为空白示意后台
+
+- 按需求将 `ycwl-admin` 从两页示例重建为 `divona_admin_v1` 骨架精简版：保留登录、动态路由/菜单、`v-auth`、主题、`createAdminHttp` 请求层与 AdminLayout。
+- 移除 divona 全部业务页面、接口、资源与业务依赖；新增工作台、用户管理、角色管理三个通用示例页与本地 mock 数据。
+- 修复 link: 组件库被 AutoImport 注入导致的构建失败；Element Plus 改为按需组件 + 全量样式，消除重复注册告警。
+- 更新根 README、AGENTS 对 `ycwl-admin` 的定位说明。
+
 ## 2026-12-05 12:30:34 | chore | 提交示例后台并发布 3.0.1 两库
 
 - 提交新增的 `ycwl-admin/` 示例后台，以及根 `AGENTS.md`、`README.md`、`CHANGELOG.md` 的目录索引更新。
