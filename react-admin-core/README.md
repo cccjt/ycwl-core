@@ -181,14 +181,14 @@ import { XTableConfig } from '@ycwlsoft/react-admin-core/config'
 4. **主题写入 antd token**。`primaryColor` 同时作用于 antd `ConfigProvider` 与 `--el-color-primary*` CSS 变量，
    库内样式继续复用 Vue 版的变量名，避免两套色板。
 
-## 相对 Vue 版已修正的历史缺陷
+## 已修正的历史缺陷（Vue 版与 React 版同步）
 
-- **`isBlank`**：Vue 版该函数最后一行是
+- **`isBlank`**：旧实现最后一行是
   `str === '' && !!str && str === 'null' && str === 'undefined'`，条件互斥，逻辑上恒为 `false`。
-  React 版改为与 `isNotBlank` 互为反向，`''` / `'null'` / `'undefined'` / 空数组 / 空对象 /
-  `null` / `undefined` / `false` 均判为空，纯空格不算空。
-  该函数在 Vue 版库内没有调用点（`isNotBlank` 也只登记在自动导入名单）；若要同步到 Vue 版，
-  属于对外行为变更，需单独立项并评估存量调用方。
+  两端现已统一为 `!isNotBlank(v)`：`''` / `'null'` / `'undefined'` / 空数组 / 空对象 /
+  `null` / `undefined` / `false` 均判为空，数字转字符串后判断（`0` 不算空），纯空格不算空。
+  该函数在两端库内均无调用点，但属于对外行为修正——消费项目若曾用它表达「已填写」，
+  升级后需自查相关分支。两端各有一份对称性测试（`tests/helper.test.ts`）守护。
 
 ## 开发与验证
 

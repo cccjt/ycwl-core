@@ -1,5 +1,19 @@
 # 任务记录
 
+## 2026-12-05 14:52:00 | fix | 修正 isBlank 恒 false 的实现缺陷
+
+- 需求：React 版修正该缺陷后，要求 Vue 版一并修掉，避免同一个工具函数在两端语义不一致。
+- `packages/admin-core/utils/helper.ts`：`isBlank` 改为 `!isNotBlank(v)`，两者在任意输入下严格互为反向；
+  Ref / computed 由 `isNotBlank` 统一解包，行为与旧实现一致。
+- 判定口径：`''` / `'null'` / `'undefined'` / 空数组 / 空对象 / `null` / `undefined` / `false` 判空；
+  数字转字符串后判断（`0` 不算空）；纯空白字符串不算空。
+- 旧实现最后一行 `str === '' && !!str && str === 'null' && str === 'undefined'` 条件互斥、恒为 false，
+  此前调用方若用 `isBlank` 表达「已填写」，实际一直走 false 分支，修正后会开始正确返回 true。
+- 新增 `tests/helper.test.ts`（4 个用例）：正反对称性、空值边界、非空值、Ref/computed 解包。
+- 影响面：`isBlank` 在本库内无调用点（`isNotBlank` 仅登记在 `resolver.ts` 的自动导入名单）；
+  对外属于行为修正，消费项目升级后需自查是否依赖了旧恒定行为。
+- 验证：`vue-tsc --noEmit` 通过；`pnpm test` 21/21（新增 4 个）。
+
 ## 2026-12-05 11:20:29 | chore | 配置 GitHub Packages 发布与根仓库 CI
 
 - 将共同规范引用迁移到根仓库 `docs/`；本子项目作为 `cccjt/ycwl-core` 的一部分维护，不再描述为独立 Git 工作树。

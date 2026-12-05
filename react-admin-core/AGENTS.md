@@ -77,11 +77,11 @@ react-admin-core/
 | `v-auth` / `v-role` → `<Auth>` / `useAuth` | 指令是 Vue 运行时概念 |
 | 主题同时写 antd token 与 `--el-color-*` | 让库内样式与 antd 组件共用一套色板 |
 
-## 相对 Vue 版已修正的历史缺陷
+## 已修正的历史缺陷（Vue 版与 React 版同步）
 
-- `isBlank`：Vue 版最后一行条件互斥、逻辑恒为 `false`。React 版改为 `!isNotBlank(v)`，两者严格互为反向，
-  并由 `tests/helper.test.ts` 的对称性用例守护。**不要把它改回"与 Vue 版保持一致"**；
-  若要同步到 Vue 版，属于对外行为变更，需单独立项。
+- `isBlank`：旧实现最后一行条件互斥、逻辑恒为 `false`。两端现已统一为 `!isNotBlank(v)`，
+  严格互为反向，并各由 `tests/helper.test.ts` 的对称性用例守护。
+  **不要以「与旧版保持一致」为由改回去**；消费项目升级后需自查是否依赖了旧的恒定行为。
 
 ## 发布与兼容性
 

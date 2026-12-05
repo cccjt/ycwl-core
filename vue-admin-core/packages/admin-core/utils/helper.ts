@@ -71,12 +71,23 @@ export function isNotBlank(str: unknown): boolean {
   return typeof str === 'string' && str !== '' && str !== 'null' && str !== 'undefined'
 }
 
+/**
+ * 空值判定：与 isNotBlank 互为反向，任意输入下两者结论不会矛盾。
+ *
+ * 判定口径（与 isNotBlank 完全对称）：
+ * - `''`、`'null'`、`'undefined'` 视为空；
+ * - 空数组、空对象视为空；
+ * - `null`、`undefined`、非字符串的原始值（false、Symbol 等）视为空；
+ * - 数字先转字符串再判断（`0` 不算空）；
+ * - 纯空白字符串（`' '`）不算空，避免误清理用户有意输入的空格；
+ * - 响应式 Ref 会先解包再判断。
+ *
+ * 历史说明：旧实现最后一行是
+ * `str === '' && !!str && str === 'null' && str === 'undefined'`，
+ * 条件互斥，逻辑上恒返回 false。该缺陷已修正，不要改回旧写法。
+ */
 export function isBlank(str: unknown): boolean {
-  if (isRef(str)) str = str.value
-  if (Array.isArray(str)) return str.length === 0
-  if (typeof str === 'object' && str !== null) return Object.keys(str).length === 0
-  if (typeof str === 'number') str = str.toString()
-  return typeof str === 'string' && str === '' && !!str && str === 'null' && str === 'undefined'
+  return !isNotBlank(str)
 }
 
 const regex = new RegExp(`<p class="p-node">`, 'g')
