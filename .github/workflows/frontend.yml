@@ -94,6 +94,6 @@ jobs:
           fi
           echo "version=$PACKAGE_VERSION" >> "$GITHUB_OUTPUT"
       - name: Publish to GitHub Packages
-        run: npm publish "artifacts/ycwlsoft-admin-core-${{ steps.package.outputs.version }}.tgz" --registry https://npm.pkg.github.com
+        run: npm publish "./artifacts/ycwlsoft-admin-core-${{ steps.package.outputs.version }}.tgz" --registry https://npm.pkg.github.com
         env:
           NODE_AUTH_TOKEN: ${{ secrets.YCWLSOFT_GITHUB_PACKAGES_TOKEN }}
