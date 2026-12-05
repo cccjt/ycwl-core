@@ -4,9 +4,11 @@
 
 ## 基础用法
 
-<XContainer>
-  <p>内容区域</p>
-</XContainer>
+<ClientOnly>
+  <XContainer>
+    <p>内容区域</p>
+  </XContainer>
+</ClientOnly>
 
 ```vue
 <template>

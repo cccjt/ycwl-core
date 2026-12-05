@@ -6,7 +6,7 @@
 - 新增开发和 CI/发布指南；根仓库作为前后端统一维护仓库，GitHub Actions 构建并上传 npm tarball、文档站和 Maven JAR，GitHub Release 按 tag 版本发布。
 - 配置前端 GitHub Packages npm registry 与 Maven GitHub Packages 发布目标；使用 GitHub Actions Secret/GITHUB_TOKEN，不将凭据写入仓库。
 - 复核两库源码和配置中的私钥、常见令牌、URL 内嵌凭据及凭据文件名模式；未发现需要删除的值或文件。
-- 首次远端 CI 暴露按钮演示 SSR 栈溢出，将该浏览器演示改为 VitePress `ClientOnly` 渲染，保持页面示例并修复文档构建。
+- 首次远端 CI 暴露组件演示 SSR 栈溢出，将按钮、容器和图标实时预览改为 VitePress `ClientOnly` 渲染，保留客户端示例。
 
 ## 2026-12-05 11:18:21 | docs | 新增核心仓库 README
 

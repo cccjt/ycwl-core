@@ -4,11 +4,13 @@
 
 ## 基础预览
 
-<div style="display: flex; gap: 16px; margin: 16px 0;">
-  <XIcon name="ep:user" :size="24" />
-  <XIcon name="ep:setting" :size="24" />
-  <XIcon name="ep:search" :size="24" />
-</div>
+<ClientOnly>
+  <div style="display: flex; gap: 16px; margin: 16px 0;">
+    <XIcon name="ep:user" :size="24" />
+    <XIcon name="ep:setting" :size="24" />
+    <XIcon name="ep:search" :size="24" />
+  </div>
+</ClientOnly>
 
 ## 基础用法
 
