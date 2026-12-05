@@ -147,8 +147,8 @@ function go(name: string) {
 <style scoped lang="scss">
 .home-page {
   display: grid;
-  gap: 18px;
-  padding: 24px clamp(14px, 2.4vw, 32px) 36px;
+  gap: 12px;
+  padding: 12px clamp(8px, 1.2vw, 16px) 24px;
   color: #24382f;
 }
 

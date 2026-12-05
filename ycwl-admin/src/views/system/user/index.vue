@@ -263,7 +263,7 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .page-shell {
-  padding: 16px;
+  padding: 10px;
 }
 
 .page-card {

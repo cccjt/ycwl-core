@@ -11,7 +11,7 @@
 
   /* 布局尺寸 */
   --app-layout-header-height: 60px;
-  --app-container-default-padding: 16px;
+  --app-container-default-padding: 8px;
 
   /* vxe 主题桥接 */
   --vxe-primary-color: var(--el-color-primary);
@@ -89,4 +89,9 @@ body {
 .el-table .el-table__header-wrapper .el-table__header .cell {
   color: var(--vxe-table-header-font-color);
   font-weight: 600;
+}
+
+/* 内容区留白：覆盖组件库桌面端固定的 16px，统一由 CSS 变量控制 */
+.admin-layout-wrapper .admin-layout .admin-layout-main__content {
+  padding: var(--app-container-default-padding, 8px);
 }
