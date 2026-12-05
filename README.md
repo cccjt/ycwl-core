@@ -10,6 +10,7 @@
 | --- | --- |
 | `docs/` | 前后端共同规范、开发流程和 CI/发布说明，唯一共同维护入口 |
 | `vue-admin-core/` | Vue 3 后台组件库，包名 `@ycwlsoft/admin-core` |
+| `react-admin-core/` | React 后台组件库（`@ycwlsoft/admin-core` 的 React 实现），包名 `@ycwlsoft/react-admin-core`，当前 `0.1.0` |
 | `ycwlsoft_framework/` | Spring Boot 通用框架，坐标 `com.ycwlsoft:springboot-framework` |
 | `ycwl-admin/` | 基于 `@ycwlsoft/admin-core` 的空白示意后台（新项目骨架模板） |
 | `.github/workflows/` | 两库的构建、测试、CI 制品及 Release 发布 |
@@ -31,6 +32,12 @@
 pnpm test
 pnpm -F @ycwlsoft/admin-core run build
 pnpm -F @ycwlsoft/docs run build
+```
+
+React 组件库（在 `react-admin-core/` 下执行）：
+
+```sh
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
 后端框架（在 `ycwlsoft_framework/` 下执行，需要 JDK 21+）：
