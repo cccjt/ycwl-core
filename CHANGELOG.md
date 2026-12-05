@@ -1,5 +1,11 @@
 # 共同规范变更记录
 
+## 2026-12-05 13:54:50 | fix | 修复前端 Release 发布路径
+
+- 修正 `.github/workflows/frontend.yml` 中 npm 发布参数：tgz 路径增加 `./` 前缀，避免 npm 将 `artifacts/xxx.tgz` 解析为 GitHub 仓库简写而走 ssh `ls-remote` 失败。
+- 首次 v3.0.1 Release 的后端 Maven 发布成功，前端 npm 发布因上述路径问题，以及仓库尚未配置 `YCWLSOFT_GITHUB_PACKAGES_TOKEN`，未能完成。
+- 将 `v3.0.1` 标签移动到修复后的提交并重建 Release；待仓库配置具备 `write:packages` 且授权 `ycwlsoft` 组织的 PAT 后重跑前端发布。
+
 ## 2026-12-05 12:56:58 | refactor | ycwl-admin 重建为空白示意后台
 
 - 按需求将 `ycwl-admin` 从两页示例重建为 `divona_admin_v1` 骨架精简版：保留登录、动态路由/菜单、`v-auth`、主题、`createAdminHttp` 请求层与 AdminLayout。
