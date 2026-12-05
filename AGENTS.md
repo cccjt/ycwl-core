@@ -17,7 +17,9 @@
 ## 目录与仓库
 
 当前目录：
-- [vue-admin-core/](vue-admin-core/AGENTS.md)：前端标准库子项目。
+- [vue-admin-core/](vue-admin-core/AGENTS.md)：前端标准库子项目（Vue 3 + Element Plus）。
+- [react-admin-core/](react-admin-core/AGENTS.md)：前端标准库的 **React 实现**（React 19 + Ant Design 5），
+  包名 `@ycwlsoft/react-admin-core`，协议层与 Vue 版逐字对齐，版本独立演进（当前 0.1.0）。
 - [ycwlsoft_framework/](ycwlsoft_framework/AGENTS.md)：后端标准库子项目。
 - [ycwl-admin/](ycwl-admin/AGENTS.md)：基于 `@ycwlsoft/admin-core` 的空白示意后台，作为新后台项目骨架，不含业务模块。
 - [docs/](docs/index.md)：前后端共同规范与开发文档，唯一维护位置。
@@ -25,6 +27,9 @@
 - 工作区总览：[../AGENTS.md](../AGENTS.md)；业务项目仍位于工作区根目录。
 
 前端、后端和共同文档在 [cccjt/ycwl-core](https://github.com/cccjt/ycwl-core) 作为一个仓库共同维护；两个库目录不是独立 Git 工作树。此仓库的 GitHub Actions 负责验证源码、生成构建制品，并在 GitHub Release 发布时分别发布 npm 与 Maven 包。消费项目的根 AGENTS.md 必须显式链接本规范（或团队发布的固定版本规范地址）及其所用版本；不能指望 AI 自动读取 node_modules 或其他仓库。
+
+> 前后端协议（`code`/`msg`/`data`、`page`/`size`、`list`/`total`/`page`/`pageSize`）是**唯一标准**，
+> Vue 与 React 两个前端库都必须遵守。任意一端调整协议，另一端必须在同一需求内同步。
 
 ## 冲突与演进
 

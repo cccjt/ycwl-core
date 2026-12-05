@@ -1,0 +1,20 @@
+// 与 vue-admin-core 保持同一套风格：单引号、无分号、2 空格、140 宽。
+module.exports = {
+  $schema: 'https://json.schemastore.org/prettierrc',
+  trailingComma: 'all',
+  printWidth: 140,
+  tabWidth: 2,
+  useTabs: false,
+  semi: false,
+  singleQuote: true,
+  jsxSingleQuote: false,
+  bracketSameLine: false,
+  quoteProps: 'as-needed',
+  bracketSpacing: true,
+  arrowParens: 'always',
+  insertPragma: false,
+  requirePragma: false,
+  proseWrap: 'never',
+  htmlWhitespaceSensitivity: 'strict',
+  endOfLine: 'lf',
+}
