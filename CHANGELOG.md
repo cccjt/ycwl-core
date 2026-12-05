@@ -1,5 +1,12 @@
 # 共同规范变更记录
 
+## 2026-12-05 14:23:19 | chore | 完成 3.0.1 两库发布核验
+
+- 通过浏览器创建具备 `write:packages` 的 classic PAT，并写入仓库 Actions Secret `YCWLSOFT_GITHUB_PACKAGES_TOKEN`；token 仅在浏览器会话中短暂中转，未写入聊天、仓库文件或持久存储。
+- 重跑前端发布失败任务成功；`@ycwlsoft/admin-core@3.0.1` 已在 `ycwlsoft` 组织 Packages 页面确认。
+- `com.ycwlsoft:springboot-framework:3.0.1` 的 JAR/POM 已在 `cccjt/ycwl-core` Packages 页面确认；重建 Release 后的重复部署因同版本不可覆盖返回 409，首次发布已成功。
+- `v3.0.1` Release 与标签已指向修复提交 `3660e40`。
+
 ## 2026-12-05 13:54:50 | fix | 修复前端 Release 发布路径
 
 - 修正 `.github/workflows/frontend.yml` 中 npm 发布参数：tgz 路径增加 `./` 前缀，避免 npm 将 `artifacts/xxx.tgz` 解析为 GitHub 仓库简写而走 ssh `ls-remote` 失败。
