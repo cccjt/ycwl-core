@@ -1,0 +1,21 @@
+{
+  "name": "@ycwlsoft/docs",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "pnpm:install": "pnpm self-update && pnpm install"
+  },
+  "devDependencies": {
+    "vitepress": "^1.0.0",
+    "vue": "^3.5.0",
+    "@ycwlsoft/admin-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@ycwlsoft/admin-core": "workspace:*",
+    "element-plus": "2.13.0",
+    "@iconify/vue": "^5.0.0"
+  }
+}

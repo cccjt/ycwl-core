@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "preserve",
+    "lib": ["ESNext", "DOM"],
+    "types": ["vite/client"],
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@ycwlsoft/admin-core": ["../admin-core"],
+      "@ycwlsoft/admin-core/*": ["../admin-core/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.vue",
+    "**/*.mts",
+    ".vitepress/**/*.mts",
+    ".vitepress/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".vitepress/dist",
+    ".vitepress/cache",
+    "**/dist/**"
+  ]
+}

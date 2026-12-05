@@ -1,0 +1,2 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+com.ycwlsoft.framework.config.FrameworkDefaultsEnvironmentPostProcessor

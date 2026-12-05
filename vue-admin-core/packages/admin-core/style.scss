@@ -1,0 +1,15 @@
+.core-long-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .el-loading-spinner {
+    background: rgba(255, 255, 255, 0.85);
+    width: 300px;
+    height: 120px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+}

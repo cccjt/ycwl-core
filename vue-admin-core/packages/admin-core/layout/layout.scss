@@ -1,0 +1,177 @@
+// 下拉弹出层（teleport 到 body）内菜单选中项加粗
+.admin-layout-menu-popper {
+  .el-menu-item.is-active {
+    font-weight: 800;
+    font-size: 15px;
+  }
+}
+
+html[data-admin-color-mode='gray'] {
+  filter: grayscale(1);
+}
+
+html[data-admin-color-mode='weak'] {
+  filter: invert(80%);
+}
+
+.admin-layout-wrapper {
+  --admin-layout-aside-bg: var(--admin-layout-bg-menuBar, #282c34);
+  --admin-layout-header-bg: var(--admin-layout-bg-topBar, #fff);
+  --admin-layout-main-bg: #f0f2f5;
+  --admin-layout-text-color: var(--admin-layout-bg-topBarColor, #515a6e);
+  --el-menu-horizontal-height: 50px;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  background: var(--admin-layout-main-bg);
+
+  .admin-layout--defaults,
+  .admin-layout--classic,
+  .admin-layout--transverse,
+  .admin-layout--columns,
+  .admin-layout--mobile-shell {
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  .admin-layout__body {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .admin-layout__backtop {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .admin-layout__scrollbar {
+    width: 100%;
+    height: 100%;
+  }
+
+  .admin-layout__classic-body {
+    height: calc(100vh - 50px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .admin-layout__columns-wrap {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .admin-layout-aside,
+  .admin-layout-columns-aside {
+    background: var(--admin-layout-aside-bg);
+  }
+  .el-sub-menu__icon-arrow {
+    width: auto;
+  }
+
+  .admin-layout-menu__icon {
+    margin-right: 4px;
+  }
+
+  .admin-layout-header,
+  .admin-layout-tags-view {
+    background: var(--admin-layout-header-bg);
+  }
+
+  &.admin-layout-theme--dark {
+    --admin-layout-header-bg: #141414;
+    --admin-layout-main-bg: #0f1115;
+    --admin-layout-text-color: var(--el-text-color-primary);
+    --admin-layout-bg-topBar: #141414;
+    --admin-layout-bg-topBarColor: var(--el-text-color-primary);
+    --admin-layout-bg-white: #141414;
+    --admin-layout-setting-header-bg: #1d1e1f;
+    --admin-layout-setting-main-bg: #141414;
+  }
+
+  // 手机端样式
+  .admin-layout--mobile {
+    .admin-layout--defaults,
+    .admin-layout--classic,
+    .admin-layout--transverse,
+    .admin-layout--columns,
+    .admin-layout--mobile-shell {
+      height: 100dvh;
+      min-height: 100dvh;
+    }
+
+    .admin-layout__classic-body {
+      height: calc(100dvh - 50px);
+    }
+
+    .admin-layout-main__content {
+      padding: var(--app-container-default-padding, 12px);
+    }
+
+    .admin-layout-tags-view__list {
+      padding: 0 10px;
+    }
+
+    .admin-layout-tags-view__item {
+      max-width: 180px;
+      padding: 0 10px 0 12px;
+    }
+
+    .admin-layout-tags-view__item > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-layout-mobile-drawer {
+      .el-drawer {
+        //max-width: min(220px, calc(100vw - 16px));
+        background: var(--admin-layout-bg-menuBar, var(--admin-layout-aside-bg));
+        color: var(--admin-layout-bg-menuBarColor, #fff);
+        box-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+      }
+
+      .el-drawer__body {
+        --el-drawer-padding-primary: 0;
+        padding: 0;
+        overflow: hidden;
+        background: var(--admin-layout-bg-menuBar, var(--admin-layout-aside-bg));
+        color: inherit;
+      }
+
+      &__content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        background: var(--admin-layout-bg-menuBar, var(--admin-layout-aside-bg));
+        color: var(--admin-layout-bg-menuBarColor, #fff);
+      }
+
+      &__logo {
+        height: 56px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--admin-layout-bg-sideMenuBorderColor, rgb(255 255 255 / 8%));
+      }
+
+      &__menu-scrollbar {
+        flex: 1;
+        min-height: 0;
+        padding: 6px 0 10px;
+      }
+      .admin-layout-menu--vertical {
+        .el-sub-menu__title {
+          width: auto !important;
+        }
+      }
+
+      :global(.admin-layout-mobile-drawer__mask) {
+        background: var(--admin-layout-bg-sideMenuMaskColor, rgb(0 0 0 / 42%)) !important;
+        backdrop-filter: blur(2px);
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+com.ycwlsoft.framework.config.FrameworkCoreAutoConfiguration
+com.ycwlsoft.framework.config.FrameworkJsonAutoConfiguration
+com.ycwlsoft.framework.config.FrameworkWebAutoConfiguration
+com.ycwlsoft.framework.config.FrameworkLoggingAutoConfiguration
+com.ycwlsoft.framework.config.FrameworkAsyncAutoConfiguration
+com.ycwlsoft.framework.mysql.MybatisPlusConfig
+com.ycwlsoft.framework.config.RedisConfig
+com.ycwlsoft.framework.config.RedisLockConfig
+com.ycwlsoft.framework.config.RedisIdempotentConfig

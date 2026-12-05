@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationDir": "./dist",
+    "outDir": "./dist",
+    "jsx": "preserve"
+  },
+  "include": [
+    "*.ts",
+    "*.d.ts",
+    "*.vue",
+    "components/**/*.ts",
+    "components/**/*.d.ts",
+    "components/**/*.tsx",
+    "components/**/*.vue",
+    "layout/index.d.ts",
+    "layout/**/*.ts",
+    "layout/**/*.d.ts",
+    "layout/**/*.tsx",
+    "layout/**/*.vue",
+    "config/**/*.ts",
+    "config/**/*.d.ts",
+    "directives/**/*.ts",
+    "directives/**/*.d.ts",
+    "utils/**/*.ts",
+    "utils/**/*.d.ts",
+    "types/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts", "utils/file-reader.ts"]
+}
