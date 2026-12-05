@@ -1,5 +1,17 @@
 # 共同规范变更记录
 
+## 2026-12-05 12:30:34 | chore | 提交示例后台并发布 3.0.1 两库
+
+- 提交新增的 `ycwl-admin/` 示例后台，以及根 `AGENTS.md`、`README.md`、`CHANGELOG.md` 的目录索引更新。
+- 创建并推送 `v3.0.1` 标签，发布 GitHub Release，以触发 `@ycwlsoft/admin-core@3.0.1` 与 `com.ycwlsoft:springboot-framework:3.0.1` 的 GitHub Packages 发布流程；两库源码版本均为 3.0.1，本次未改动库源码。
+- 发布凭据仅使用本机 Git 凭据与 GitHub Actions Secret，不写入仓库；Release 发布后可到仓库 Actions 与 Packages 页面核对结果。
+
+## 2026-12-05 12:11:42 | feat | 新增 admin-core 示例后台项目
+
+- 在仓库根目录新增 `ycwl-admin/`，作为独立 Vue 3 + Vite 消费应用，使用本地 `vue-admin-core` 源码链接，避免假设 3.0.1 已发布。
+- 提供工作台和成员管理示例，展示 AdminLayout、XContainer、XTable、XModal 及主题/路由接入；成员数据仅为本地 mock，不新增虚构后端接口。
+- 更新根 AGENTS 与 README 项目目录索引；应用启动、依赖准备和版本边界见 `ycwl-admin/README.md`。
+
 ## 2026-12-05 11:20:29 | chore | 整合开发文档与 GitHub 制品发布
 
 - 将共同规范目录从 `standards/` 改名为 `docs/`，统一更新有效路径引用；保留文档站的 `/guide/standards` 页面路由。

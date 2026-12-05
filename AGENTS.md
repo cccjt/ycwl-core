@@ -19,6 +19,7 @@
 当前目录：
 - [vue-admin-core/](vue-admin-core/AGENTS.md)：前端标准库子项目。
 - [ycwlsoft_framework/](ycwlsoft_framework/AGENTS.md)：后端标准库子项目。
+- [ycwl-admin/](ycwl-admin/AGENTS.md)：使用 `@ycwlsoft/admin-core` 的示例管理后台消费项目。
 - [docs/](docs/index.md)：前后端共同规范与开发文档，唯一维护位置。
 - [.github/workflows/](.github/workflows)：两库的构建、制品和 Release 发布流程。
 - 工作区总览：[../AGENTS.md](../AGENTS.md)；业务项目仍位于工作区根目录。
