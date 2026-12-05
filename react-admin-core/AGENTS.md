@@ -76,7 +76,12 @@ react-admin-core/
 | 插槽 → props（`renderField` / `headerSlot` / `renderLogo`） | JSX 传值比具名插槽更直观 |
 | `v-auth` / `v-role` → `<Auth>` / `useAuth` | 指令是 Vue 运行时概念 |
 | 主题同时写 antd token 与 `--el-color-*` | 让库内样式与 antd 组件共用一套色板 |
-| `isBlank` 保留恒 false 的实现 | 与 Vue 版行为严格对齐，避免双端分支不一致 |
+
+## 相对 Vue 版已修正的历史缺陷
+
+- `isBlank`：Vue 版最后一行条件互斥、逻辑恒为 `false`。React 版改为 `!isNotBlank(v)`，两者严格互为反向，
+  并由 `tests/helper.test.ts` 的对称性用例守护。**不要把它改回"与 Vue 版保持一致"**；
+  若要同步到 Vue 版，属于对外行为变更，需单独立项。
 
 ## 发布与兼容性
 

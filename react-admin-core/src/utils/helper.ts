@@ -42,15 +42,20 @@ export function isNotBlank(str: unknown): boolean {
 }
 
 /**
- * 空值判定。
- * 注意：Vue 版该函数最后一行是 `str === '' && !!str && str === 'null' && str === 'undefined'`，
- * 逻辑上恒为 false。React 版为保证双端行为一致，暂不修正；需要正确语义时请用 `!isNotBlank(v)`。
+ * 空值判定：与 isNotBlank 互为反向，保证任意输入下两者结论不会矛盾。
+ *
+ * 判定口径（与 isNotBlank 完全对称）：
+ * - `''`、`'null'`、`'undefined'` 视为空；
+ * - 空数组、空对象视为空；
+ * - `null`、`undefined`、非字符串的原始值（false、Symbol 等）视为空；
+ * - 数字先转字符串再判断（`0` 不算空）；
+ * - 纯空白字符串（`' '`）不算空，避免误清理用户有意输入的空格。
+ *
+ * 说明：Vue 版同名函数最后一行恒为 false（历史实现缺陷），React 版已修正；
+ * 如后续要在 Vue 版同步该修正，属于对外行为变更，需单独立项并评估存量调用方。
  */
 export function isBlank(str: unknown): boolean {
-  if (Array.isArray(str)) return str.length === 0
-  if (typeof str === 'object' && str !== null) return Object.keys(str).length === 0
-  if (typeof str === 'number') str = str.toString()
-  return typeof str === 'string' && str === '' && !!str && str === 'null' && str === 'undefined'
+  return !isNotBlank(str)
 }
 
 const pNodeRegex = new RegExp(`<p class="p-node">`, 'g')

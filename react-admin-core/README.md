@@ -180,7 +180,15 @@ import { XTableConfig } from '@ycwlsoft/react-admin-core/config'
 3. **`v-model` 改为 `value` + `onChange`**，同时保留 `modelValue` 作为别名，便于存量配置迁移。
 4. **主题写入 antd token**。`primaryColor` 同时作用于 antd `ConfigProvider` 与 `--el-color-primary*` CSS 变量，
    库内样式继续复用 Vue 版的变量名，避免两套色板。
-5. **`isBlank` 保留 Vue 版的实现缺陷**（恒 false），保证双端行为一致；需要正确语义请用 `!isNotBlank(v)`。
+
+## 相对 Vue 版已修正的历史缺陷
+
+- **`isBlank`**：Vue 版该函数最后一行是
+  `str === '' && !!str && str === 'null' && str === 'undefined'`，条件互斥，逻辑上恒为 `false`。
+  React 版改为与 `isNotBlank` 互为反向，`''` / `'null'` / `'undefined'` / 空数组 / 空对象 /
+  `null` / `undefined` / `false` 均判为空，纯空格不算空。
+  该函数在 Vue 版库内没有调用点（`isNotBlank` 也只登记在自动导入名单）；若要同步到 Vue 版，
+  属于对外行为变更，需单独立项并评估存量调用方。
 
 ## 开发与验证
 

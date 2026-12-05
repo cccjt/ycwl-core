@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 2026-12-05 14:46:00 · fix · 修正 isBlank 恒 false 的实现缺陷
+
+**需求**：「blank 那个缺陷先改掉，别保留」。初始版本为与 Vue 版行为严格一致，刻意保留了该缺陷；
+现按要求改为正确语义，不再对齐错误行为。
+
+**改动**
+
+- `src/utils/helper.ts`：`isBlank` 改为 `!isNotBlank(v)`，两者在任意输入下严格互为反向。
+  判定口径：`''` / `'null'` / `'undefined'` / 空数组 / 空对象 / `null` / `undefined` / `false` 判为空；
+  数字先转字符串（`0` 不算空）；纯空格不算空。
+- 新增 `tests/helper.test.ts`：7 个用例覆盖对称性、空值边界、数值精度与 Markdown 渲染。
+- 文档同步：README 与 AGENTS.md 的「刻意差异」移除该条，改为「相对 Vue 版已修正的历史缺陷」，
+  并注明 Vue 版库内无调用点、如需同步属对外行为变更。
+
+**影响面**
+
+- 仅影响 React 版；Vue 版 `isBlank` 未改动。
+- 该函数此前在 React 版内部无调用点，属于对外能力修正，不改变既有组件行为。
+
+**验证**
+
+- `pnpm typecheck`、`pnpm lint` 0 error。
+- `pnpm test` 30/30 通过（新增 7 个 helper 用例）。
+- `pnpm build` 通过；消费方 `tsc --noEmit` + `vite build` 通过。
+
 ## 2026-12-05 14:40:00 · feat · 初始版本 0.1.0
 
 **需求**：根据 `core/vue-admin-core` 增加 React 版后台组件库 `core/react-admin-core`，
@@ -37,7 +62,7 @@
 - 无页面级 keep-alive：React 无等价原语，标签页只做导航，`refreshViewKey` 用于强制重挂；
   `keepAliveList` 仍导出，供业务接入 `react-activation` 等方案复用同一套 key 规则。
 - 插槽改 props（`renderField` / `renderCustom` / `headerSlot` / `renderLogo` / `footer`）。
-- `isBlank` 保留 Vue 版恒 false 的实现缺陷，保证双端行为一致。
+- `isBlank` 初始为与 Vue 版保持一致而保留了恒 false 的缺陷，已在后续 fix 条目中修正。
 
 **验证**
 
