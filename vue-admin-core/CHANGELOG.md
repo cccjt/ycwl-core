@@ -1,5 +1,11 @@
 # 任务记录
 
+## 2026-12-05 11:20:29 | chore | 配置 GitHub Packages 发布与根仓库 CI
+
+- 将共同规范引用迁移到根仓库 `docs/`；本子项目作为 `cccjt/ycwl-core` 的一部分维护，不再描述为独立 Git 工作树。
+- npm 包保留 `@ycwlsoft/admin-core`，配置 GitHub Packages registry 和仓库元数据；Release tag 与包版本校验后发布。
+- CI 在 PR、main 更新和手动触发时测试、构建，并上传 npm tarball 与文档站 artifact；发布凭据仅从 Actions Secret 读取。
+
 ## 2026-12-05 10:57:49 | chore | 移除 CODING 发布配置，改用 GitHub 制品流程
 
 - 需求：库准备开源，删除旧 CODING 制品方案，后续使用 GitHub 在线构建制品。
@@ -52,7 +58,7 @@
 - 修正：移除未配置的 demo 容器语法、失效 useMessage 示例及虚构容器参数；按实际组件补齐有效示例，规范目录与 CI 说明同步实际情况。
 - 防回流：补齐构建产物、VitePress 缓存、tsbuildinfo、IDE 和临时文件 ignore；历史决策保留在 CHANGELOG/Git，公共 API 和有效测试未删除。
 - 验证：前端 17 项测试通过，VitePress 默认目录构建通过；共同规范及两库 24 份 Markdown 本地链接检查通过，已删除文件引用核对通过；构建生成物均被忽略。
-- 边界：本次不修改运行时实现和版本（仍为 3.0.1），不重装依赖，不推送、不发布。共同维护规则同步 core/standards/workflow.md，外层规范不属于子库提交。
+- 边界：本次不修改运行时实现和版本（仍为 3.0.1），不重装依赖，不推送、不发布。共同维护规则当时位于 core/standards/workflow.md（现为 core/docs/workflow.md），外层规范不属于子库提交。
 
 ## 2026-11-16 21:05:13 | chore | 前后端标准库版本统一为 3.0.1
 
@@ -66,7 +72,7 @@
 
 - 需求：用户明确要求代码也移入 core 目录。
 - 迁移：完整仓库（含 .git、分支、依赖、本地文件）由工作区 vue-admin-core 移至 core/vue-admin-core；移动前后 HEAD 与 Git 配置哈希一致。
-- 引用：更新本库 AGENTS、README 和文档规范页，指向 ../AGENTS.md、../standards/；工作区/core 总览同步实际目录。
+- 引用：更新本库 AGENTS、README 和文档规范页，指向 ../AGENTS.md、../standards/（现 ../docs/）；工作区/core 总览同步实际目录。
 - 本地依赖：修复文档 workspace 绝对链接、694 个生成工具脚本及 pnpm 路径缓存；未重装或改变依赖版本，生成文件不纳入 Git。
 - 验证：新目录前端 17/17 测试、消费端类型、主包与文档构建通过；检查规范链接、Git 历史和旧目录为空。
 - 边界：pnpm 11 默认检测既有依赖与清单不同步会尝试重装，无交互执行中止；验证时仅进程内设置 pnpm_config_verify_deps_before_run=warn，未持久修改项目配置。旧空目录因进程占用暂不能删除，需要编辑器切换新路径后清理。

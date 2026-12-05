@@ -22,6 +22,21 @@
 </dependency>
 ```
 
+## GitHub Packages
+
+发布坐标为 `com.ycwlsoft:springboot-framework`，当前源码版本见 `pom.xml`；远端是否已发布以 Packages 页面为准。消费项目从 GitHub Packages 获取时需配置仓库地址，并将认证放在本地 Maven `settings.xml` 或 CI Secret 中：
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/cccjt/ycwl-core</url>
+    </repository>
+</repositories>
+```
+
+`settings.xml` 中的 server id 必须为 `github`，用户名使用 GitHub 用户名，密码通过有 `read:packages` 权限的 token 提供。不要将包含凭据的 `settings.xml` 提交到仓库。发布使用根仓库 GitHub Release 工作流；构建、权限和 tag 规则见 [CI 文档](../docs/ci.md)。
+
 无需扫描 `com.ycwlsoft.framework`，也无需手动 `@Import`。配置通过 `AutoConfiguration.imports` 注册，日志和执行器默认参数通过 `EnvironmentPostProcessor` 注册。不要再复制旧配置类到业务工程。
 
 本库的第三方依赖均为 `optional/provided`，因此**消费方必须显式声明所选能力的依赖**；本库 POM 的版本属性不会自动管理消费方的直接依赖。Boot 管理的依赖沿用同版本 BOM，其他版本以以下组合为准：

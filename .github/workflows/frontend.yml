@@ -1,0 +1,99 @@
+name: Frontend CI and release
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "vue-admin-core/**"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "CHANGELOG.md"
+      - ".github/workflows/frontend.yml"
+  push:
+    branches: [main]
+    paths:
+      - "vue-admin-core/**"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "CHANGELOG.md"
+      - ".github/workflows/frontend.yml"
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: vue-admin-core/pnpm-lock.yaml
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: vue-admin-core
+      - name: Run tests
+        run: pnpm test
+        working-directory: vue-admin-core
+      - name: Build package and documentation
+        run: |
+          pnpm -F @ycwlsoft/admin-core run build
+          pnpm -F @ycwlsoft/docs run build
+        working-directory: vue-admin-core
+      - name: Pack npm package
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/vue-admin-core/artifacts"
+          npm pack --pack-destination "$GITHUB_WORKSPACE/vue-admin-core/artifacts"
+        working-directory: vue-admin-core/packages/admin-core
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admin-core-package-${{ github.sha }}
+          path: vue-admin-core/artifacts/*.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admin-core-docs-${{ github.sha }}
+          path: vue-admin-core/packages/docs/.vitepress/dist/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@ycwlsoft"
+      - uses: actions/download-artifact@v4
+        with:
+          name: admin-core-package-${{ github.sha }}
+          path: artifacts
+      - name: Verify release tag
+        id: package
+        run: |
+          PACKAGE_VERSION=$(node -p "require('./vue-admin-core/packages/admin-core/package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$PACKAGE_VERSION" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match package version $PACKAGE_VERSION" >&2
+            exit 1
+          fi
+          echo "version=$PACKAGE_VERSION" >> "$GITHUB_OUTPUT"
+      - name: Publish to GitHub Packages
+        run: npm publish "artifacts/ycwlsoft-admin-core-${{ steps.package.outputs.version }}.tgz" --registry https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.YCWLSOFT_GITHUB_PACKAGES_TOKEN }}

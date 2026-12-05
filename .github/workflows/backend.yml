@@ -1,0 +1,76 @@
+name: Backend CI and release
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ycwlsoft_framework/**"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "CHANGELOG.md"
+      - ".github/workflows/backend.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ycwlsoft_framework/**"
+      - "docs/**"
+      - "AGENTS.md"
+      - "README.md"
+      - "CHANGELOG.md"
+      - ".github/workflows/backend.yml"
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: ycwlsoft_framework/pom.xml
+      - name: Verify
+        run: mvn -B --no-transfer-progress -f ycwlsoft_framework/pom.xml clean verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: springboot-framework-build-${{ github.sha }}
+          path: ycwlsoft_framework/target/springboot-framework-*.jar
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: ycwlsoft_framework/pom.xml
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+      - name: Verify release tag
+        run: |
+          POM_VERSION=$(python -c 'import xml.etree.ElementTree as ET; root = ET.parse("ycwlsoft_framework/pom.xml").getroot(); print(root.find("{http://maven.apache.org/POM/4.0.0}version").text)')
+          if [ "$GITHUB_REF_NAME" != "v$POM_VERSION" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match Maven version $POM_VERSION" >&2
+            exit 1
+          fi
+      - name: Deploy to GitHub Packages
+        run: mvn -B --no-transfer-progress -f ycwlsoft_framework/pom.xml clean deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

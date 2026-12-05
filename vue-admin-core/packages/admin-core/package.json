@@ -2,6 +2,14 @@
   "name": "@ycwlsoft/admin-core",
   "version": "3.0.1",
   "description": "后台管理 Vue 3 组件库",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cccjt/ycwl-core.git",
+    "directory": "vue-admin-core/packages/admin-core"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

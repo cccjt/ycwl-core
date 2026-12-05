@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-05 11:20:29 | chore | 配置 GitHub Packages 发布与根仓库 CI
+
+- 将共同规范引用迁移到根仓库 `docs/`；本子项目作为 `cccjt/ycwl-core` 的一部分维护，不再描述为独立 Git 工作树。
+- Maven `distributionManagement` 指向 `maven.pkg.github.com/cccjt/ycwl-core`；Release 使用 `GITHUB_TOKEN` 与 `packages: write`，并校验 tag 与 POM 版本。
+- CI 在 PR、main 更新和手动触发时运行 `mvn clean verify` 并上传 JAR artifact；未在源码或配置中添加发布凭据。
+
 ## 2026-12-05 10:57:49 | chore | 移除 CODING 发布配置，改用 GitHub 制品流程
 
 - 需求：库准备开源，删除旧 CODING 制品方案，后续使用 GitHub 在线构建制品。
@@ -41,7 +47,7 @@
 ## 2026-11-16 21:59:32 | chore | 移除已被现行规范覆盖的旧改造文档
 
 - 需求：清理废弃、多余文件并合并维护入口。
-- 改动：删除已完成的框架改造计划与设计稿两份，其中的旧版本及 code/message/data 不再作为 AI 开发依据；有效约定已有 README、AGENTS 和 core/standards 承接，历史过程保留在 CHANGELOG/Git。
+- 改动：删除已完成的框架改造计划与设计稿两份，其中的旧版本及 code/message/data 不再作为 AI 开发依据；有效约定当时由 README、AGENTS 和 core/standards 承接（现为 core/docs），历史过程保留在 CHANGELOG/Git。
 - 入口：README 明确共同规范、工程规范和历史记录的职责；保留 Controller/Service/Mapper/Entity、自动装配、缓存/锁、事务和数据约定。
 - 验证：两库及共同规范 Markdown 本地链接检查通过；当前入口无被删除计划引用和旧协议描述；git diff --check 通过。
 - 边界：仅文档整理，无 Java/POM/资源或测试改动，未重复运行 Maven；版本仍为 3.0.1。只本地提交，不推送、不发布。

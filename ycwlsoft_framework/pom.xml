@@ -30,6 +30,13 @@
         <flexmark.version>0.64.8</flexmark.version>
         <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
     </properties>
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/cccjt/ycwl-core</url>
+        </repository>
+    </distributionManagement>
     <!-- 使用方显式选择所需能力，基础库不传递数据库驱动和应用级 starter。 -->
     <dependencies>
         <dependency>

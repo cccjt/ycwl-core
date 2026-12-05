@@ -1,6 +1,6 @@
 # YCWL Spring Boot 通用基础库（ycwlsoft_framework）- AI 指引
 
-> 本仓库是多仓库工作区 `D:\project\ycwlsoft.com` 中的独立 Git 仓库（远程 `ycwl/springboot-framework`）。工作区总览见 [../../AGENTS.md](../../AGENTS.md)，共同规范见 [../AGENTS.md](../AGENTS.md)。
+> 本子项目位于统一仓库 `cccjt/ycwl-core` 的 `ycwlsoft_framework/` 目录，不是独立 Git 工作树。工作区总览见 [../../AGENTS.md](../../AGENTS.md)，共同规范见 [../AGENTS.md](../AGENTS.md)。
 
 ## 项目识别
 
@@ -29,7 +29,7 @@ ycwlsoft_framework/
 ## 常用命令
 
 - 构建与测试：`mvn clean verify`（本机无全局 mvn 时用 `%USERPROFILE%\.m2\apache-maven-3.9.9\bin\mvn.cmd`）。
-- 制品发布：CODING 发布配置已移除，后续由 GitHub Actions 构建和发布（待接入）。
+- 制品发布：GitHub Release 工作流将 Maven 包发布至 GitHub Packages；权限和凭据见仓库 `docs/ci.md`。CI 构建只上传 artifact，不会发布包。
 - 本地编译需 **JDK 21+**，使用 `release=21`；Enforcer 阻止低版本 JDK 与 commons-logging 回流。
 
 ## 编码与设计约定
@@ -65,7 +65,8 @@ ycwlsoft_framework/
 
 ## 发布流程
 
-- 当前仓库不再包含 CODING 的 Jenkinsfile、settings.xml 与 distributionManagement；发布流程后续由 GitHub Actions 构建制品（待接入）。
+- 根仓库的 GitHub Release 工作流通过 POM 中的 `distributionManagement` 发布至 `https://maven.pkg.github.com/cccjt/ycwl-core`，使用具备 `packages: write` 的 `GITHUB_TOKEN`。
+- PR、main 更新和手动运行只验证并上传构建制品；只有发布 GitHub Release 才执行部署。Release tag 必须匹配本 POM 的版本。
 - 版本变更（`<version>`）需有意识地决定，属于对外契约变更。
 - 不要随意改动构建、部署、CI 相关文件，除非任务明确要求。
 
@@ -94,7 +95,7 @@ ycwlsoft_framework/
 
 ## 前后端共同规范（修改前必读）
 
-- 唯一共同入口为 [core/AGENTS.md](../AGENTS.md)，后端分层与数据规范见 [backend.md](../standards/backend.md)，接口契约见 [contract.md](../standards/contract.md)。
+- 唯一共同入口为 [core/AGENTS.md](../AGENTS.md)，后端分层与数据规范见 [backend.md](../docs/backend.md)，接口契约见 [contract.md](../docs/contract.md)。
 - 保留本文件全部框架工程规则与原业务项目的 Controller/Service/Mapper/Entity 约定；项目特有 @Auth/@RouteId 不冒充本框架能力。
 - 前端目标配套版本为 admin-core 3.0.1；业务项目是否已经接入必须查实际依赖，不假设 ycwlsoft-java 已迁移。
-- 当前仓库位于 core/ycwlsoft_framework，共同规范通过 ../AGENTS.md 引用；前端库位于 ../vue-admin-core，不复制规范正文。
+- 当前子项目位于根仓库 `ycwlsoft_framework/`，共同规范通过 `../AGENTS.md` 和 `../docs/` 引用；前端库位于 `../vue-admin-core`，不复制规范正文。

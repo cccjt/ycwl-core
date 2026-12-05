@@ -16,4 +16,4 @@ const menus: AdminLayoutMenuItem[] = []
 </template>
 ```
 
-主题使用实际 AdminLayoutThemeType/useAdminLayoutTheme 入口。路由 name 与页面 defineOptions name 对齐；菜单 meta 支持 title/icon/hidden/keepAlive 等既有布局字段，权限使用 auth/role。详细目录和路由规则由 core/standards/frontend.md 唯一维护。
+主题使用实际 AdminLayoutThemeType/useAdminLayoutTheme 入口。路由 name 与页面 defineOptions name 对齐；菜单 meta 支持 title/icon/hidden/keepAlive 等既有布局字段，权限使用 auth/role。详细目录和路由规则由 core/docs/frontend.md 唯一维护。

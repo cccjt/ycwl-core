@@ -1,14 +1,24 @@
 # 快速开始（3.0.1）
 
-先读工作区 `core/AGENTS.md` 和 `core/standards`。本库配合后端框架 3.0.1；具体业务端是否已接入需查其 pom.xml。3.0.1 的制品发布后续由 GitHub Actions 处理。
+先读工作区 `core/AGENTS.md` 和 `core/docs`。本库配合后端框架 3.0.1；具体业务端是否已接入需查其 pom.xml。前端包通过 GitHub Release 工作流发布到 GitHub Packages，远端版本以 Packages 页面为准。
 
 ## 安装与样式
 
 工程使用 pnpm 11.5.1，Node 版本需满足 pnpm 和 Vite 的实际 engines；本次验证使用 Node 22.16.0。业务项目锁定统一版本并提交 lockfile，按包 peerDependencies 安装宿主依赖。
 
+项目 `.npmrc` 配置 scope registry（不要在仓库提交认证 token）：
+
+```ini
+@ycwlsoft:registry=https://npm.pkg.github.com
+```
+
+安装命令：
+
 ```sh
 pnpm add @ycwlsoft/admin-core@3.0.1
 ```
+
+安装 GitHub Packages 中的包还需按 GitHub 权限要求提供有 `read:packages` 权限的凭据；凭据放在本机用户配置或 CI Secret 中，不要写入项目文件。
 
 应用入口引入一次样式，按需要注册 Element Plus/VXE，并加载其样式和库配置：
 
@@ -44,7 +54,7 @@ import type { PageQuery, PageResult } from '@ycwlsoft/admin-core/utils'
 
 ## 请求与权限接入
 
-应用创建唯一请求实例，注入 baseURL、动态 getHeaders 和 onError。JSON request 返回已解包 data，标准分页只能是 list/total/page/pageSize。示例和命名的唯一维护位置是 `core/standards/frontend.md`。
+应用创建唯一请求实例，注入 baseURL、动态 getHeaders 和 onError。JSON request 返回已解包 data，标准分页只能是 list/total/page/pageSize。示例和命名的唯一维护位置是 `core/docs/frontend.md`。
 
 权限指令显式注册：
 

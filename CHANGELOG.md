@@ -1,9 +1,16 @@
 # 共同规范变更记录
 
+## 2026-12-05 11:20:29 | chore | 整合开发文档与 GitHub 制品发布
+
+- 将共同规范目录从 `standards/` 改名为 `docs/`，统一更新有效路径引用；保留文档站的 `/guide/standards` 页面路由。
+- 新增开发和 CI/发布指南；根仓库作为前后端统一维护仓库，GitHub Actions 构建并上传 npm tarball、文档站和 Maven JAR，GitHub Release 按 tag 版本发布。
+- 配置前端 GitHub Packages npm registry 与 Maven GitHub Packages 发布目标；使用 GitHub Actions Secret/GITHUB_TOKEN，不将凭据写入仓库。
+- 复核两库源码和配置中的私钥、常见令牌、URL 内嵌凭据及凭据文件名模式；未发现需要删除的值或文件。
+
 ## 2026-12-05 11:18:21 | docs | 新增核心仓库 README
 
 - 新增仓库用途、目录说明、规范入口、版本边界和验证命令。
-- 更新仓库管理说明，区分本地聚合目录、GitHub 源码快照和两个子库的独立 Git 历史。
+- 更新仓库管理说明，记录当时的本地聚合目录、GitHub 源码快照和两个子库的独立 Git 历史（后续统一为单仓库维护）。
 
 ## 2026-11-16 21:59:32 | chore | 清理过期副本并统一文档维护位置
 
@@ -22,7 +29,7 @@
 ## 2026-11-16 18:37:54 | chore | 前后端代码迁入共同目录
 
 - 按用户要求将两个完整独立 Git 仓库移至 core/vue-admin-core 与 core/ycwlsoft_framework，保留 Git 历史、远程配置、分支和本地文件。
-- 更新 core、工作区总览和两库规范入口；共同标准仍在 core/standards，未复制正文或初始化外层 Git 仓库。
+- 更新 core、工作区总览和两库规范入口；共同标准当时位于 core/standards（现为 core/docs），未复制正文或初始化外层 Git 仓库。
 - 修复前端本地依赖绝对路径；前端 17 项测试、类型及库/文档构建通过，后端新路径 clean verify 91 项通过。
 - 旧路径仅剩被进程占用的空目录，不再包含源码或 .git。编辑器需切换到新路径后清理。
 - 验证沿用既有依赖；pnpm 默认自动重装因无交互中止，临时使用 warn 模式完成验证，未修改长期配置。
