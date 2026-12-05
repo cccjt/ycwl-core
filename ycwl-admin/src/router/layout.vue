@@ -1,10 +1,5 @@
 <template>
-  <AdminLayout :menus="menus" :theme-config="themeConfig" :user-info="userInfo" :user-options="userOptions">
-    <!-- 工具栏示例：放置全局快捷操作，注意不要放页面级业务按钮 -->
-    <template #tools>
-      <XIconButton name="ep:refresh" size="18" title="刷新页面" @click="handleRefresh" />
-    </template>
-  </AdminLayout>
+  <AdminLayout :menus="menus" :theme-config="themeConfig" :user-info="userInfo" :user-options="userOptions" />
 </template>
 
 <script setup lang="ts">
@@ -43,11 +38,6 @@ const userOptions = computed(() => [
     onClick: handleLogout,
   },
 ])
-
-/** 刷新整个页面，用于验证布局工具栏插槽 */
-function handleRefresh() {
-  window.location.reload()
-}
 
 /** 退出登录后回到登录页 */
 function handleLogout() {

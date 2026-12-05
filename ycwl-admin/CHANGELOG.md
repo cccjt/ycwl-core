@@ -1,5 +1,11 @@
 # YCWL Admin 空白示意后台变更记录
 
+## 2026-12-05 13:26:41 | fix | 移除头部重复的刷新按钮
+
+- 问题：`AdminLayout` 已内置「刷新」工具栏按钮，`layout.vue` 的 `#tools` 插槽又放了一个 `ep:refresh`，头部出现两个相同图标。
+- 处理：删除该插槽及 `handleRefresh`，刷新能力统一由布局提供；工具栏保留 刷新 / 全屏 / 切换深色主题 各一个。
+- 验证：浏览器核对按钮 title，typecheck / lint / build 通过。
+
 ## 2026-12-05 13:23:38 | style | 收紧内容页留白
 
 - 新增布局内边距覆盖：桌面端内容区由组件库固定的 16px 改为 `--app-container-default-padding`（8px）。
