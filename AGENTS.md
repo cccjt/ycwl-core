@@ -18,8 +18,9 @@
 
 当前目录：
 - [vue-admin-core/](vue-admin-core/AGENTS.md)：前端标准库子项目（Vue 3 + Element Plus）。
-- [react-admin-core/](react-admin-core/AGENTS.md)：前端标准库的 **React 实现**（React 19 + Ant Design 5），
+- [react-admin-core/](react-admin-core/README.md)：前端标准库的 **React 实现**（React 19 + Ant Design 5），
   包名 `@ycwlsoft/react-admin-core`，协议层与 Vue 版逐字对齐，版本独立演进（当前 0.1.0）。
+  该库的内部 AI 约定（`AGENTS.md`）与变更记录（`CHANGELOG.md`）只做本地维护，不入版本库。
 - [ycwlsoft_framework/](ycwlsoft_framework/AGENTS.md)：后端标准库子项目。
 - [ycwl-admin/](ycwl-admin/AGENTS.md)：基于 `@ycwlsoft/admin-core` 的空白示意后台，作为新后台项目骨架，不含业务模块。
 - [docs/](docs/index.md)：前后端共同规范与开发文档，唯一维护位置。

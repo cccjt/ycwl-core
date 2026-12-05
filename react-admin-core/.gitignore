@@ -6,3 +6,7 @@ coverage
 .idea
 .DS_Store
 *.local
+
+# 内部 AI 约定与变更记录只在本地维护，不进版本库、不随代码发布。
+/AGENTS.md
+/CHANGELOG.md
