@@ -1,5 +1,12 @@
 # YCWL Admin 空白示意后台变更记录
 
+## 2026-12-06 13:02:30 | refactor | 入口模板与图标收敛到 public 目录
+
+- 新建 `public/`，`index.html` 迁入 `public/index.html`，并补充 `<link rel="icon" href="/favicon.ico" />`。
+- 新增 `public/favicon.ico`（64×64，主题绿圆角底 + 白色 Y 字形）。
+- 调整 `vite.config.ts`：`vite-plugin-html` 模板与 `rollupOptions.input` 指向 `public/index.html`；开发期由插件 history 回退提供首页与深层路由，构建后自动将嵌套输出提升为 `dist/index.html`。
+- 验证：`pnpm typecheck`、`pnpm build:prod` 通过；dev 下 `/`、`/index.html`、深层路由、`/favicon.ico`、`/src/main.ts` 均返回 200，标题注入与图标引用正常。
+
 ## 2026-12-05 13:40:42 | feat | 新增图表、表格、编辑与 AI 对话示例页
 
 - 新增「示例页面」菜单组与四个路由：`/example/chart`、`/example/table`、`/example/edit`、`/example/ai-chat`，登录后即可访问。

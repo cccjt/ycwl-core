@@ -10,7 +10,9 @@
 
 ```text
 ycwl-admin/
-├─ index.html                 # 入口模板，标题/描述由环境变量注入
+├─ public/
+│  ├─ index.html              # 入口模板，标题/描述由环境变量注入
+│  └─ favicon.ico             # 站点图标
 ├─ src/
 │  ├─ api/                    # 接口实现与传输类型（*.api.ts / *.types.d.ts）
 │  ├─ assets/style/           # 全局样式与主题变量

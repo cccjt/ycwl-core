@@ -66,7 +66,9 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
       }),
       createHtmlPlugin({
         minify: true,
-        template: 'index.html',
+        // 入口模板统一放在 public 目录；插件会在开发期提供 history 回退，
+        // 并在构建后把嵌套输出的 HTML 提升为 dist/index.html
+        template: 'public/index.html',
         inject: {
           data: {
             title: env.VITE_APP_TITLE,
@@ -94,7 +96,8 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
       // 正式项目在业务侧做进一步按需拆分
       chunkSizeWarningLimit: 4096,
       rollupOptions: {
-        input: resolvePath('./index.html'),
+        // 入口 HTML 位于 public 目录，与 index.html 模板保持一致
+        input: resolvePath('./public/index.html'),
         output: {
           chunkFileNames: 'static/js/[name]-[hash].js',
           entryFileNames: 'static/js/[name]-[hash].js',
