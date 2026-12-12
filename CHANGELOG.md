@@ -1,5 +1,12 @@
 # 共同规范变更记录
 
+## 2026-12-12 11:54:25 | chore | 精简压缩历史变更记录
+
+- 需求：保留最近 5 条原文明细，更早记录按「月份 + 业务主题」合并压缩。
+- 改动：仅整理本 CHANGELOG.md；前 5 条逐字保留，6 条旧记录重写为「历史摘要（旧记录合并）」，并新增本次任务摘要。
+- 验证：对照 `git show HEAD:CHANGELOG.md` 确认前 5 条逐字一致、旧记录全部覆盖，并统计压缩前后行数与字节数。
+- 边界：仅整理文档，未改任何代码，未提交、未推送、未部署。
+
 ## 2026-12-05 14:23:19 | chore | 完成 3.0.1 两库发布核验
 
 - 通过浏览器创建具备 `write:packages` 的 classic PAT，并写入仓库 Actions Secret `YCWLSOFT_GITHUB_PACKAGES_TOKEN`；token 仅在浏览器会话中短暂中转，未写入聊天、仓库文件或持久存储。
@@ -32,45 +39,16 @@
 - 提供工作台和成员管理示例，展示 AdminLayout、XContainer、XTable、XModal 及主题/路由接入；成员数据仅为本地 mock，不新增虚构后端接口。
 - 更新根 AGENTS 与 README 项目目录索引；应用启动、依赖准备和版本边界见 `ycwl-admin/README.md`。
 
-## 2026-12-05 11:20:29 | chore | 整合开发文档与 GitHub 制品发布
+## 历史摘要（旧记录合并）
 
-- 将共同规范目录从 `standards/` 改名为 `docs/`，统一更新有效路径引用；保留文档站的 `/guide/standards` 页面路由。
-- 新增开发和 CI/发布指南；根仓库作为前后端统一维护仓库，GitHub Actions 构建并上传 npm tarball、文档站和 Maven JAR，GitHub Release 按 tag 版本发布。
-- 配置前端 GitHub Packages npm registry 与 Maven GitHub Packages 发布目标；使用 GitHub Actions Secret/GITHUB_TOKEN，不将凭据写入仓库。
-- 复核两库源码和配置中的私钥、常见令牌、URL 内嵌凭据及凭据文件名模式；未发现需要删除的值或文件。
-- 首次远端 CI 暴露组件演示 SSR 栈溢出，将按钮、容器和图标实时预览改为 VitePress `ClientOnly` 渲染，保留客户端示例。
-- 将 VitePress `.vitepress/config.mts` 与 theme 源码纳入 Git 跟踪，确保同步工作树和 CI 使用同一文档主题。
+### 2026-12
 
-## 2026-12-05 11:18:21 | docs | 新增核心仓库 README
+- **开发文档与制品发布**：`standards/` 更名 `docs/` 并保留 `/guide/standards` 路由；根仓库统一维护前后端，新增开发/CI 发布指南，GitHub Actions 在 Release 按 tag 发布 npm tarball、文档站与 Maven JAR，配置 GitHub Packages npm registry 与 Maven 发布目标，凭据仅用 GitHub Actions Secret/GITHUB_TOKEN、不入库（已复核无内嵌私钥或令牌）；组件演示 SSR 栈溢出改用 VitePress `ClientOnly`，`.vitepress/config.mts` 与 theme 纳入 Git 跟踪。
+- **仓库 README**：新增用途、目录、规范入口、版本边界与验证命令；记录本地聚合目录、GitHub 源码快照与两子库独立 Git 历史（后续统一为单仓库维护）。
 
-- 新增仓库用途、目录说明、规范入口、版本边界和验证命令。
-- 更新仓库管理说明，记录当时的本地聚合目录、GitHub 源码快照和两个子库的独立 Git 历史（后续统一为单仓库维护）。
+### 2026-11
 
-## 2026-11-16 21:59:32 | chore | 清理过期副本并统一文档维护位置
-
-- 清理前端 132 个、后端 2 个受跟踪文件；生成物/缓存不再入库，个人 IDE 配置仅解除跟踪。
-- 前端工具、指令短文分别合并为入口页，演示归入组件文档，开发命令归入 README；两库已完成且被现行标准覆盖的旧设计/计划删除，历史由 CHANGELOG/Git 保留。
-- workflow.md 增加文档职责、合并归档、删除前引用检查和生成物治理规则；保留全部页面、.d.ts、类型、路由、请求、Controller/Service/数据规范。
-- 验证：前端 17 项测试、文档构建、24 份 Markdown 本地链接与忽略规则检查通过。运行时与版本 3.0.1 未改，两个库独立本地提交，不推送或发布。
-
-## 2026-11-16 21:05:13 | chore | 前后端共同基线统一为 3.0.1
-
-- 按用户要求，将 admin-core 与 springboot-framework 的源码版本统一为 3.0.1。
-- 同步本目录 AGENTS、消费项目接入模板及两库当前文档；历史记录保留原版本。
-- 验证：前端 17 项测试、文档构建和 npm 打包版本检查通过；后端 clean verify 91 项测试通过并生成 3.0.1 JAR。
-- 两个库分别本地提交，未推送或发布；共同规范仍未纳入 Git。
-
-## 2026-11-16 18:37:54 | chore | 前后端代码迁入共同目录
-
-- 按用户要求将两个完整独立 Git 仓库移至 core/vue-admin-core 与 core/ycwlsoft_framework，保留 Git 历史、远程配置、分支和本地文件。
-- 更新 core、工作区总览和两库规范入口；共同标准当时位于 core/standards（现为 core/docs），未复制正文或初始化外层 Git 仓库。
-- 修复前端本地依赖绝对路径；前端 17 项测试、类型及库/文档构建通过，后端新路径 clean verify 91 项通过。
-- 旧路径仅剩被进程占用的空目录，不再包含源码或 .git。编辑器需切换到新路径后清理。
-- 验证沿用既有依赖；pnpm 默认自动重装因无交互中止，临时使用 warn 模式完成验证，未修改长期配置。
-
-## 2026-11-16 18:17:35 | feat | 建立前后端统一开发约定
-
-- 保留既有 AGENTS 中页面及 Controller/Service/数据规则，并扩展文件命名、同名 .d.ts、传输类型、路由、请求、表单、事务、Mapper/Entity 和 AI 验收流程。
-- 最终协议：code/msg/data；分页请求 page/size，响应 list/total/page/pageSize。目标版本 admin-core 2.0.0 / springboot-framework 0.1.0。
-- 规范在本目录唯一维护，两个库通过 AGENTS 引用。当前未迁移仓库，也未为 core 初始化 Git；后续统一管理时纳入版本控制。
-- 两库验证结果见各自 CHANGELOG；本次未发布、不推送。
+- **清理过期副本与文档归档**：清理前端 132 个、后端 2 个受跟踪文件，生成物/缓存不再入库、IDE 配置仅解除跟踪；工具/指令合并为入口页、演示归入组件文档、开发命令归入 README，删除已被现行标准覆盖的旧设计（历史由 CHANGELOG/Git 保留）；workflow.md 增补文档职责、合并归档、删除前引用检查与生成物治理规则，页面/.d.ts/类型/路由/请求/Controller/Service/数据规范全部保留。
+- **共同基线统一为 3.0.1**：按用户要求将 `@ycwlsoft/admin-core` 与 `com.ycwlsoft:springboot-framework` 源码版本统一为 3.0.1，同步 AGENTS、消费接入模板与两库文档，历史保留原版本；两库分别本地提交、未推送或发布，当时共同规范尚未纳入 Git。
+- **代码迁入共同目录**：两个完整独立 Git 仓库移至 `core/vue-admin-core` 与 `core/ycwlsoft_framework`，保留 Git 历史、远程、分支与本地文件；更新 core/工作区总览/两库规范入口，共同标准位于 `core/standards`（现 `core/docs`），未复制正文或初始化外层 Git；修复前端本地依赖绝对路径，旧路径仅剩被进程占用的空目录、编辑器需切换后清理。
+- **统一开发约定与协议**：保留既有页面及 Controller/Service/数据规则，扩展文件命名、同名 .d.ts、传输类型、路由、请求、表单、事务、Mapper/Entity 与 AI 验收流程；最终协议 `code/msg/data`、分页请求 `page/size`、响应 `list/total/page/pageSize`，目标版本 admin-core 2.0.0 / springboot-framework 0.1.0；规范在 core 唯一维护、两库经 AGENTS 引用，当时尚未迁移仓库或初始化 core Git。
